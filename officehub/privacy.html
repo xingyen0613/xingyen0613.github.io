@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/favicon.png">
 <title>隱私權政策 — OfficeHub</title>
-<meta name="description" content="OfficeHub 的隱私權政策：說明本應用程式如何存取、使用、儲存與分享 Google 使用者資料。">
+<meta name="description" content="OfficeHub 的隱私權政策：資料存在哪裡、公文辨識如何處理、使用哪些 Google 權限，以及如何刪除資料。">
 <style>
   :root {
     --bg: #ffffff;
@@ -74,132 +74,175 @@
 <main>
   <header>
     <h1>隱私權政策</h1>
-    <p class="updated">適用於 Android 應用程式「OfficeHub」（套件名稱：com.xingyen.officehub）<br>
-    最後更新日期：2026 年 9 月 19 日</p>
+    <p class="updated">適用於 OfficeHub 網頁版與 Android 應用程式（套件名稱：com.xingyen.officehub）<br>
+    最後更新日期：【發布當天填入】</p>
   </header>
 
   <h2>總覽</h2>
   <div class="card">
     <p>
-      本應用程式沒有後端伺服器，也沒有帳號系統。你在 App 內建立的所有照片、文字與設定，
-      都只儲存在你自己的裝置上。開發者無法讀取、也不會收到這些內容。
+      你的公文、帳目與產出的文件，存在<strong>你自己的裝置</strong>與<strong>你自己的 Google 雲端硬碟</strong>。
+      我們沒有存放這些內容的資料庫。
     </p>
     <p>
-      App 唯一的對外連線，是在你主動開啟並使用「上傳到雲端」功能時，
-      由你的手機直接對 Google Drive 發出的請求。資料不會經過開發者的任何伺服器。
+      只有一個功能會把內容送到我們的伺服器：<strong>公文的「自動填寫欄位」</strong>。
+      使用這個功能時，公文 PDF 會經過我們架設在 Cloudflare 的辨識服務，讀出文號、日期、主旨等欄位。
+      處理完就丟棄，不保存。你可以在專案設定關閉這個功能。
     </p>
+    <p>我們不出售你的資料，不投放廣告，也不用你的資料訓練 AI 模型。</p>
   </div>
 
-  <h2>我們存取哪些資料</h2>
-
-  <h3>你在 App 內建立的內容</h3>
+  <h2>資料存在哪裡</h2>
+  <h3>你的裝置</h3>
+  <ul>
+    <li>
+      <strong>表格PDF</strong>：照片、文字、草稿、設定與最近產出的檔案。
+      Android 存在 App 的私有目錄；網頁版存在這個瀏覽器的網站資料裡。
+    </li>
+    <li><strong>公文與帳目的暫存</strong>：為了加快開啟速度，裝置上會留一份公文清單的副本，以及你的專案設定。</li>
+    <li>
+      <strong>登入狀態</strong>：網頁版會在瀏覽器裡存你的 Google 電子郵件地址與短期授權憑證（約一小時失效）。
+      Android 版的憑證由 Google Play 服務管理。我們不會取得你的 Google 密碼。
+    </li>
+  </ul>
+  <h3>你的 Google 雲端硬碟</h3>
   <p>
-    包含查驗照片、每列的文字說明、報告標題、日期與查驗項目。這些資料儲存於 App 在你裝置上的
-    私有目錄中，不會自動上傳到任何地方。
+    公文清單、帳目、公文 PDF、待發草稿、收發文對象與用印圖檔，都存在你帳號裡由 OfficeHub 建立的資料夾與試算表。
+    表格PDF 的檔案與照片，只有在你選擇上傳時才會存進去。
   </p>
 
-  <h3>Google 帳號與 Google Drive 資料</h3>
-  <p>
-    只有在你主動點選「連結 Google Drive」之後，App 才會請求以下權限：
-  </p>
+  <h2>我們要求的 Google 權限</h2>
+  <p>你主動連結 Google 帳號之後，才會用到以下權限：</p>
   <ul>
     <li>
       <code>https://www.googleapis.com/auth/drive.file</code><br>
-      用途：把你在 App 中產生的 PDF 報告與查驗照片，上傳到你自己指定的 Google Drive 資料夾。
-      這項權限的範圍僅限於「由本 App 建立或由你透過本 App 開啟的檔案」，
-      本 App 無法讀取、搜尋、下載或修改你 Drive 中的其他任何檔案。
+      用途：建立與讀寫 OfficeHub 的資料夾、試算表與檔案，以及讀取你親自選來匯入的檔案。
+      範圍只限於「OfficeHub 建立的檔案」與「你透過 OfficeHub 選取的檔案」，
+      看不到你雲端硬碟裡的其他檔案。
     </li>
     <li>
-      基本帳號資訊（電子郵件地址）<br>
-      用途：僅在 App 的設定畫面中顯示你目前連結的是哪一個 Google 帳號，方便你確認。
-      這個地址不會被傳送到任何伺服器，也不會被用於其他用途。
+      基本帳號資訊（電子郵件地址、Google 帳號編號）<br>
+      用途：電子郵件地址用來在畫面上顯示目前連結的帳號；帳號編號用來計算每月的辨識次數。
+      Android 登入時，Google 也會提供你的姓名與頭像，我們不使用。
     </li>
   </ul>
 
-  <h2>我們如何使用這些資料</h2>
+  <h2>公文自動填寫欄位</h2>
+  <p>匯入公文，或按「重新自動填寫」時，會依序發生以下的事：</p>
   <ul>
-    <li>把你選擇的 PDF 與照片檔案，寫入你指定的 Google Drive 資料夾。</li>
-    <li>在設定畫面顯示目前連結的帳號，以及驗證你貼上的資料夾網址是否可寫入。</li>
+    <li>App 把檔案編號與你的短期授權憑證，傳給我們架設在 Cloudflare 的辨識服務。</li>
+    <li>辨識服務向 Google 確認憑證有效，再從你的雲端硬碟下載<strong>這一份</strong> PDF。</li>
+    <li>
+      PDF 的文字或頁面影像交給 Cloudflare Workers AI 讀取，結果傳回 App，由 App 寫進你的試算表。
+    </li>
   </ul>
   <p>
-    僅此而已。我們不會分析、統計、建立使用者輪廓，也不會將任何資料用於廣告投放。
+    辨識服務不保存 PDF、公文內容、辨識結果與授權憑證。
+    依 Cloudflare 的
+    <a href="https://developers.cloudflare.com/workers-ai/platform/data-usage/" target="_blank" rel="noopener">Workers AI 資料使用說明</a>，
+    Cloudflare 處理完一般辨識請求後不保留輸入與輸出，也不會用來訓練 AI 模型；
+    但為了履行法律義務，可能有例外。
+  </p>
+  <p>
+    <strong>不想使用：</strong>到公文追蹤的專案設定，關閉「自動填寫欄位」。關閉之後匯入的公文不會送到辨識服務，欄位由你自己填。
+    之後如果你主動按「重新自動填寫」，那一份仍然會送出。
   </p>
 
-  <h2>我們如何儲存這些資料</h2>
+  <h2>我們的伺服器留下什麼</h2>
   <ul>
-    <li>照片、文字與設定儲存在你裝置上的 App 私有目錄。</li>
     <li>
-      Google 帳號的授權憑證由 Android 系統的 Google Play 服務管理與更新，
-      本 App 不會自行儲存你的密碼或長期憑證。
+      <strong>每月辨識次數</strong>：一個代號、月份與次數。代號由你的 Google 帳號編號加密運算而來，
+      不含姓名與電子郵件地址。這筆紀錄用來限制每月用量，目前沒有設定自動刪除的期限。
     </li>
-    <li>開發者端沒有資料庫，也沒有伺服器可以儲存你的任何資料。</li>
+    <li>
+      <strong>驗證結果的暫存</strong>：上述代號與憑證的雜湊值，保留約 5 分鐘。
+    </li>
+    <li>
+      <strong>連線紀錄</strong>：時間、IP 位址、瀏覽器或裝置資訊、處理結果與錯誤訊息，用來排除故障與防止濫用，
+      由 Cloudflare 保存，最多 7 天。
+    </li>
   </ul>
 
-  <h2>我們是否分享這些資料</h2>
+  <h2>會處理資料的第三方</h2>
+  <ul>
+    <li><strong>Google</strong>：登入、選取檔案、雲端硬碟與試算表。</li>
+    <li><strong>Cloudflare</strong>：網頁版的網站主機、公文辨識服務與 AI 模型。</li>
+    <li><strong>GitHub</strong>：本網站的主機，包含 Android 版從 Google 選完檔案後返回 App 的頁面。</li>
+  </ul>
   <p>
-    不會。本應用程式不會將你的資料出售、出租或分享給任何第三方。
-    唯一的資料傳輸對象是 Google Drive，而且檔案是寫進你自己帳號下的資料夾。
+    這些公司的伺服器可能位於台灣以外的地區。除了以上的處理，以及法律要求的情況，
+    我們不會把你的資料提供給其他人。
   </p>
 
   <h2>Google 使用者資料的有限使用聲明</h2>
   <div class="card">
     <p>
-      本應用程式對於透過 Google API 所取得資訊的使用與傳輸，均遵守
+      OfficeHub 對於透過 Google API 取得的資訊，其使用與傳輸均遵守
       <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">
       Google API 服務使用者資料政策</a>，包含其中的「有限使用」（Limited Use）規定。
     </p>
     <p>
-      具體而言，本應用程式不會將 Google 使用者資料用於提供或改進上述功能以外的用途、
-      不會轉移給他人（法律要求、維護安全性或取得你明確同意的情況除外）、
-      不會用於投放廣告，也不會用於訓練任何一般化的人工智慧或機器學習模型。
-      任何人（包含開發者）都不會讀取這些資料。
+      我們只用這些資料提供你看得到的功能。除了提供這些功能（例如上述的公文辨識）、維護安全或法律要求，
+      不會轉移給他人；不用於廣告，也不用於訓練一般化的人工智慧或機器學習模型。
+      除非你為了排除問題而明確同意、基於安全需要或法律要求，我們不會有人去閱讀這些資料。
     </p>
   </div>
 
-  <h2>裝置權限</h2>
+  <h2>公文裡其他人的資料</h2>
+  <p>
+    公文、帳目與照片可能含有其他人的姓名、電話或影像。請確認你有權處理這些資料，
+    再匯入或上傳到 OfficeHub。
+  </p>
+
+  <h2>Android 裝置權限</h2>
   <ul>
-    <li><strong>相機</strong>：用於在現場拍攝查驗照片。</li>
-    <li><strong>讀取相片</strong>：用於從相簿選取既有照片加入報告。</li>
-    <li><strong>儲存相片</strong>：僅在你開啟「照片存進手機相簿」設定後，才會把查驗照片另存一份到相簿。</li>
+    <li><strong>相機</strong>：拍攝要放進表格的照片。</li>
+    <li><strong>讀取相片</strong>：從相簿選取照片。</li>
+    <li><strong>儲存相片</strong>：只有你開啟「照片存進手機相簿」之後，才會另存一份到相簿。</li>
   </ul>
 
-  <h2>如何刪除你的資料</h2>
+  <h2>如何刪除資料</h2>
   <ul>
+    <li><strong>Android 上的資料</strong>：解除安裝 App。</li>
+    <li><strong>瀏覽器裡的資料</strong>：在瀏覽器設定清除這個網站的資料。還沒上傳的草稿與照片會一起消失。</li>
     <li>
-      <strong>App 內的內容</strong>：使用 App 中的「清空」功能，或直接解除安裝本應用程式，
-      裝置上的所有相關資料都會一併移除。
+      <strong>雲端硬碟的檔案</strong>：這些檔案屬於你，請直接在 Google 雲端硬碟刪除。
+      從 OfficeHub 移除專案，不會刪除雲端的檔案。
     </li>
     <li>
-      <strong>已上傳到 Drive 的檔案</strong>：這些檔案屬於你的 Google 帳號，
-      請直接在 Google Drive 中刪除。
-    </li>
-    <li>
-      <strong>解除授權</strong>：可在 App 的設定中選擇「取消連結」，
-      或前往
+      <strong>解除授權</strong>：在 App 登出只會清除這台裝置的登入狀態。要完全取消授權，請到
       <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">Google 帳號的第三方應用程式權限頁面</a>
-      移除本應用程式的存取權。
+      移除 OfficeHub。
+    </li>
+    <li>
+      <strong>每月辨識次數</strong>：來信要求刪除。我們無法從代號反查是誰，所以會請你提供 Google 帳號編號來比對。
     </li>
   </ul>
+
+  <h2>你的權利</h2>
+  <p>
+    依《個人資料保護法》，你可以就我們保有的個人資料，請求查詢、閱覽、製給複製本、補充或更正、
+    停止蒐集、處理或利用，以及刪除。請用下方的信箱聯絡我們。
+    不提供 Google 授權時，表格PDF 仍可使用，公文追蹤與帳務則無法使用。
+  </p>
 
   <h2>兒童隱私</h2>
-  <p>
-    本應用程式為營建產業的工作用途而設計，並非以未滿 13 歲之兒童為對象，
-    也不會刻意收集兒童的個人資料。
-  </p>
+  <p>OfficeHub 是工作用途的工具，不以未滿 13 歲的兒童為對象，也不會刻意蒐集兒童的個人資料。</p>
 
   <h2>政策變更</h2>
   <p>
-    若本政策有所修改，我們會更新本頁面並調整上方的「最後更新日期」。
+    政策修改時，我們會更新本頁面與上方的日期。如果資料的存放位置或處理方式有重大改變，
+    會在改變之前先在 OfficeHub 裡通知。
   </p>
 
   <h2>聯絡方式</h2>
   <p>
-    對本隱私權政策有任何疑問，請來信：
+    OfficeHub 由個人開發者經營。對本政策有任何疑問，請來信：
     <a href="mailto:xingyen0613@gmail.com">xingyen0613@gmail.com</a>
   </p>
 
   <footer>
-    <a href="index.html">← 回首頁</a>
+    <a href="index.html">← 回首頁</a>　<a href="terms.html">服務條款</a>
   </footer>
 </main>
 </body>
